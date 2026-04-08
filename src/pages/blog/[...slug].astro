@@ -1,0 +1,68 @@
+---
+import { type CollectionEntry, getCollection, render } from "astro:content";
+import BlogPost from "../../layouts/BlogPost.astro";
+import FormattedDate from "../../components/FormattedDate.astro";
+
+export async function getStaticPaths() {
+	const posts = await getCollection("blog");
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: post,
+	}));
+}
+type Props = CollectionEntry<"blog">;
+
+const post = Astro.props;
+const { Content } = await render(post);
+const { books, title, author, date, embedId } = post.data;
+---
+
+<BlogPost {...post.data}>
+	<div class="prose">
+		<div class="title">
+			<div class="border-y py-8 mb-8 border-primary text-center">
+				<li class="mr-4 inline-block mb-4">
+					{
+						books.map((category: string, index: number) => (
+							<a
+								class="relative z-10 rounded-md border-primary bg-primary text-red-400 no-underline dark:border-darkmode-primary dark:bg-white dark:text-dark px-2 py-1 font-semibold hover:bg-primary-hover mr-1 text-xs uppercase"
+								href={`/books/${category}`}
+								data-astro-prefetch
+							>
+								{category}
+							</a>
+						))
+					}
+				</li>
+				<h1 class="h2 mb-4 text-[3rem]">
+					{title}
+				</h1>
+				<ul class="mb-4">
+					<li class="inline-block">
+						<a href={`/authors/${author}`} data-astro-prefetch> </a>
+						{author}
+					</li>
+					<li class="px-2 inline-block">•</li>
+					<li class="inline-block">
+						<FormattedDate date={date} />
+					</li>
+				</ul>
+			</div>
+			<hr />
+		</div>
+		<!-- <slot /> -->
+	</div>
+	<div
+		style="aspect-ratio: 16/9; width: 100%; max-width: 1280px; margin: 0 auto 2rem;"
+	>
+		<iframe
+			width="100%"
+			height="100%"
+			src={`https://www.youtube.com/embed/${embedId}`}
+			title="YouTube video player"
+			frameborder="0"
+			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+			allowfullscreen></iframe>
+	</div>
+	<Content />
+</BlogPost>

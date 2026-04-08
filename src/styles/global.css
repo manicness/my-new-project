@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+
+@theme inline {
+  --font-sans: var(--font-caveat);
+  /* Add your global colors here */
+  --color-primary: #e8b458;
+  --color-brand: oklch(0.6 0.2 250);
+}
+
+@layer base {
+  p {}
+
+  h1 {}
+}

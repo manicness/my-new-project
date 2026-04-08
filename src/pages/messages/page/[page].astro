@@ -1,0 +1,51 @@
+---
+import { getCollection } from "astro:content";
+import MessageCard from "../../../layouts/components/MessageCard.astro";
+import Base from "../../../layouts/Base.astro";
+import { sortByDate } from "../../../lib/utils/sortFunctions";
+import PageHeader from "../../../layouts/partials/PageHeader.astro";
+import Pagination from "../../../layouts/components/Pagination.astro";
+
+interface Props {
+  page: {
+    data: [
+      {
+        id: string;
+      },
+    ];
+    currentPage: number;
+    lastPage: number;
+    greeting?: string;
+  };
+}
+
+export async function getStaticPaths({ paginate }: { paginate: any }) {
+  const allMessages = await getCollection("messages");
+  const sortedMessages = sortByDate(allMessages);
+
+  return paginate(allMessages, { pageSize: 6 });
+}
+
+const { page }: Props = Astro.props;
+---
+
+<Base
+  title="Messages"
+  meta_title="Opening up God's word"
+  description="Opening up God's word"
+>
+  <PageHeader title="Messages" />
+  <div class="container">
+    <!-- messages -->
+    <div
+      class="grid gap-x-12 gap-y-4 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto"
+    >
+      {page.data.map((post) => <MessageCard data={post} />)}
+    </div>
+    <Pagination
+      section="messages"
+      totalPages={page.lastPage}
+      currentPage={page.currentPage}
+    />
+  </div>
+</Base>

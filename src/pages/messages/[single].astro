@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from "astro:content";
+// import config from "../../config/config.json";
+// import Base from "../../layouts/Base.astro";
+// import MessageSingle from "../../layouts/MessageSingle.astro";
+// import { getSinglePage } from "../../lib/contentParser.astro";
+
+export async function getStaticPaths() {
+  const messages = await getSinglePage(config.settings.message_folder);
+
+  interface Props {
+    post: CollectionEntry<"messages">;
+  }
+
+  // TODO Change these :any props
+  const paths = messages.map((post: any) => ({
+    params: {
+      single: post.slug,
+    },
+    props: { post },
+  }));
+  return paths;
+}
+
+const { post } = Astro.props;
+const { title, description, image } = post.data;
+---
+
+<Base title={title} description={description} image={image}>
+  <MessageSingle post={post} />
+</Base>

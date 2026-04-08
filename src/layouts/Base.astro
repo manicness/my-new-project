@@ -1,0 +1,127 @@
+---
+import TwSizeIndicator from "../layouts/components/TwSizeIndicator.astro";
+// import Footer from "../layouts/partials/Footer.astro";
+// import Header from "../layouts/partials/Header.astro";
+
+interface Props {
+  title?: string;
+  meta_title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  canonical?: string;
+}
+
+const { title, description, image, noindex, canonical }: Props = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- <link rel="shortcut icon" href={config.site.favicon} /> -->
+    <meta name="msapplication-TileColor" content="#e8b458" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#fff"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#000"
+    />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=5"
+    />
+
+    <!-- <title>
+      {title ? title : config.site.title}
+    </title> -->
+
+    {canonical && <link rel="canonical" href={canonical} item-prop="url" />}
+
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+
+    <!-- <meta
+      name="description"
+      content={plainify(
+        description ? description : config.metadata.meta_description,
+      )}
+    /> -->
+
+    <!-- <meta name="author" content={config.metadata.meta_author} /> -->
+
+    <!-- <meta
+      property="og:title"
+      content={plainify(title ? title : config.site.title)}
+    />
+
+    <meta
+      property="og:description"
+      content={plainify(
+        description ? description : config.metadata.meta_description,
+      )}
+    /> -->
+    <meta property="og:type" content="website" />
+    <!-- <meta
+      property="og:url"
+      content={`${config.site.base_url}/${Astro.url.pathname.replace("/", "")}`}
+    /> -->
+
+    <!-- <meta
+      name="twitter:title"
+      content={plainify(title ? title : config.site.title)}
+    /> -->
+
+    <!-- <meta
+      name="twitter:description"
+      content={plainify(
+        description ? description : config.metadata.meta_description,
+      )}
+    /> -->
+
+    <!-- <meta
+      property="og:image"
+      content={`${config.site.base_url}${
+        image ? image : config.metadata.meta_image
+      }`}
+    /> -->
+
+    <!-- <meta
+      name="twitter:image"
+      content={`${config.site.base_url}${
+        image ? image : config.metadata.meta_image
+      }`}
+    /> -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organisation",
+        "name": "Grace Baptist Church",
+        "url": "https://www.graceportsmouth.com",
+        "logo": "${config.site.logo}",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "46 Copnor Road",
+          "addressLocality": "Portsmouth",
+          "postalCode": "PO3 5AH",
+          "addressCountry": "UK"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <TwSizeIndicator />
+    <div class="min-h-screen">
+      <!-- <Header /> -->
+      <main id="main-content">
+        <slot />
+      </main>
+    </div>
+    <!-- <Footer /> -->
+  </body>
+</html>
